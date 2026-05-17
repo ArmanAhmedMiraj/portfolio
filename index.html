@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arman Ahmed Miraj — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07070f;--bg2:#0e0e18;--bg3:#16162280;
+  --card:#111120;--card2:#181828;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.12);
+  --accent:#7c6fff;--accent2:#00d4aa;--accent3:#ff7c7c;
+  --gold:#f5c842;
+  --text:#eeeef8;--muted:#7777aa;--muted2:#44445a;
+  --fh:'Syne',sans-serif;--fb:'DM Sans',sans-serif;--fm:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);font-size:15px;line-height:1.7;overflow-x:hidden}
+
+/* ─── NOISE OVERLAY ─── */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:0.025;pointer-events:none;z-index:0}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:.9rem 4rem;background:rgba(7,7,15,0.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--fh);font-weight:800;font-size:1.15rem;letter-spacing:-.03em;color:var(--text);text-decoration:none}
+.nav-logo em{color:var(--accent);font-style:normal}
+.nav-links{display:flex;gap:2.2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+
+/* ─── HERO ─── */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:9rem 4rem 5rem;position:relative;overflow:hidden}
+.hero-mesh{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 10% 40%,rgba(124,111,255,.1) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 90% 80%,rgba(0,212,170,.07) 0%,transparent 60%);pointer-events:none}
+.hero-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:80px 80px;pointer-events:none}
+
+.hero-layout{display:grid;grid-template-columns:1fr auto;gap:4rem;align-items:center;position:relative;z-index:1;max-width:1200px}
+.hero-left{}
+.hero-chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--fm);font-size:.72rem;color:var(--accent2);border:1px solid rgba(0,212,170,.28);padding:4px 13px;border-radius:100px;margin-bottom:1.8rem}
+.hero-chip::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent2);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-name{font-family:var(--fh);font-size:clamp(2.8rem,7vw,6rem);font-weight:800;line-height:1;letter-spacing:-.04em;margin-bottom:.4rem}
+.hero-name .line2{color:var(--accent)}
+.hero-tagline{font-family:var(--fm);font-size:.85rem;color:var(--muted);margin-bottom:1.4rem}
+.hero-tagline span{color:var(--accent)}
+.hero-bio{font-size:1rem;color:var(--muted);max-width:560px;line-height:1.85;margin-bottom:2rem}
+.hero-bio strong{color:var(--text);font-weight:500}
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:3rem}
+.btn-p{display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:#fff;padding:.7rem 1.4rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:.85rem;transition:all .2s}
+.btn-p:hover{background:#9183ff;transform:translateY(-2px)}
+.btn-o{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border2);color:var(--text);padding:.7rem 1.4rem;border-radius:8px;text-decoration:none;font-weight:500;font-size:.85rem;transition:all .2s}
+.btn-o:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:2.5rem;flex-wrap:wrap}
+.stat-n{font-family:var(--fh);font-size:2rem;font-weight:800;line-height:1;color:var(--text)}
+.stat-n em{color:var(--accent);font-style:normal}
+.stat-l{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+
+/* HERO PHOTO */
+.hero-photo-wrap{position:relative;flex-shrink:0}
+.hero-photo-ring{width:260px;height:260px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));padding:3px}
+.hero-photo-inner{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--card)}
+.hero-photo-inner img{width:100%;height:100%;object-fit:cover;object-position:top}
+.hero-badge{position:absolute;bottom:10px;right:-10px;background:var(--card);border:1px solid var(--border2);border-radius:10px;padding:8px 12px;display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;color:var(--text);white-space:nowrap}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--accent2)}
+
+/* ─── SECTION BASE ─── */
+section{padding:5rem 4rem;position:relative;z-index:1}
+.si{max-width:1200px;margin:0 auto}
+.s-label{font-family:var(--fm);font-size:.72rem;color:var(--accent2);text-transform:uppercase;letter-spacing:.12em;margin-bottom:.4rem}
+.s-title{font-family:var(--fh);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:.8rem}
+.s-title .a{color:var(--accent)}
+.s-desc{color:var(--muted);font-size:.95rem;max-width:520px;line-height:1.75;margin-bottom:3rem}
+.rule{width:36px;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;margin-bottom:.8rem}
+
+/* ─── ABOUT ─── */
+#about{background:var(--bg2)}
+.about-g{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.about-body p{color:var(--muted);margin-bottom:1rem;font-size:.92rem}
+.about-body p strong{color:var(--text);font-weight:500}
+.about-photo{border-radius:16px;overflow:hidden;border:1px solid var(--border2);margin-top:1.5rem}
+.about-photo img{width:100%;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:1.5rem}
+.chip{font-family:var(--fm);font-size:.68rem;padding:4px 10px;border-radius:5px;border:1px solid var(--border2);color:var(--muted);background:var(--card)}
+.chip.v{border-color:rgba(124,111,255,.35);color:#aba5ff;background:rgba(124,111,255,.08)}
+.chip.g{border-color:rgba(0,212,170,.35);color:var(--accent2);background:rgba(0,212,170,.07)}
+
+.info-stack{display:flex;flex-direction:column;gap:.8rem}
+.ic{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;transition:border-color .2s}
+.ic:hover{border-color:var(--border2)}
+.ic-lbl{font-family:var(--fm);font-size:.67rem;color:var(--muted2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px}
+.ic-val{font-weight:500;font-size:.92rem;color:var(--text)}
+.ic-sub{font-size:.8rem;color:var(--muted);margin-top:2px}
+
+/* ─── EXPERIENCE ─── */
+#experience{background:var(--bg)}
+.tl{position:relative}
+.tl::before{content:'';position:absolute;left:11px;top:6px;bottom:0;width:1px;background:linear-gradient(to bottom,var(--accent),transparent)}
+.tli{position:relative;padding-left:3rem;margin-bottom:2.5rem}
+.tli-dot{position:absolute;left:5px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--accent);border:2.5px solid var(--bg);box-shadow:0 0 0 2px var(--accent)}
+.tli-dot.d{background:var(--muted2);box-shadow:0 0 0 2px var(--muted2)}
+.tli-period{font-family:var(--fm);font-size:.7rem;color:var(--accent2);margin-bottom:3px}
+.tli-role{font-family:var(--fh);font-size:1.05rem;font-weight:700;color:var(--text)}
+.tli-co{font-size:.83rem;color:var(--accent);margin-bottom:6px}
+.tli-desc{font-size:.86rem;color:var(--muted);line-height:1.7}
+.tl-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tl-tag{font-family:var(--fm);font-size:.66rem;color:var(--muted2);border:1px solid var(--border);padding:2px 7px;border-radius:4px}
+
+/* ─── EDUCATION ─── */
+#education{background:var(--bg2)}
+.edu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem;margin-bottom:3rem}
+.edu-c{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.6rem;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+.edu-c:hover{border-color:var(--accent);transform:translateY(-3px)}
+.edu-c::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.edu-period{font-family:var(--fm);font-size:.68rem;color:var(--accent2);margin-bottom:6px}
+.edu-degree{font-family:var(--fh);font-size:1rem;font-weight:700;color:var(--text);margin-bottom:3px}
+.edu-school{font-size:.82rem;color:var(--accent);margin-bottom:8px}
+.edu-desc{font-size:.82rem;color:var(--muted);line-height:1.6}
+.edu-badge{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-family:var(--fm);font-size:.68rem;color:var(--accent2);background:rgba(0,212,170,.08);border:1px solid rgba(0,212,170,.2);padding:3px 9px;border-radius:4px}
+
+/* CERT PHOTOS */
+.cert-section{margin-top:1rem}
+.cert-title{font-family:var(--fh);font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:1.25rem}
+.cert-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+.cert-c{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color .2s,transform .2s}
+.cert-c:hover{border-color:var(--accent2);transform:translateY(-3px)}
+.cert-img{width:100%;height:200px;object-fit:cover;display:block;background:var(--card2)}
+.cert-name{padding:.9rem 1rem;font-size:.85rem;font-weight:500;color:var(--text)}
+.cert-sub{padding:0 1rem .9rem;font-size:.78rem;color:var(--muted)}
+
+/* ─── PROJECTS ─── */
+#projects{background:var(--bg)}
+.proj-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1.25rem}
+.proj-c{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.6rem;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:border-color .25s,transform .25s}
+.proj-c:hover{border-color:var(--accent);transform:translateY(-4px)}
+.proj-icon{width:42px;height:42px;border-radius:10px;background:rgba(124,111,255,.1);border:1px solid rgba(124,111,255,.2);display:flex;align-items:center;justify-content:center;font-size:1.15rem;margin-bottom:.9rem;flex-shrink:0}
+.proj-c.ga .proj-icon{background:rgba(0,212,170,.09);border-color:rgba(0,212,170,.22)}
+.proj-c.ra .proj-icon{background:rgba(255,124,124,.09);border-color:rgba(255,124,124,.22)}
+.proj-name{font-family:var(--fh);font-size:1rem;font-weight:700;color:var(--text);margin-bottom:5px}
+.proj-desc{font-size:.83rem;color:var(--muted);line-height:1.65;flex:1;margin-bottom:.9rem}
+.proj-tags{display:flex;flex-wrap:wrap;gap:5px}
+.p-tag{font-family:var(--fm);font-size:.66rem;padding:2px 7px;border-radius:4px;background:var(--bg2);color:var(--muted);border:1px solid var(--border)}
+.proj-status{position:absolute;top:.9rem;right:.9rem;font-family:var(--fm);font-size:.63rem;padding:2px 8px;border-radius:100px;background:rgba(0,212,170,.1);color:var(--accent2);border:1px solid rgba(0,212,170,.22)}
+.proj-status.wip{background:rgba(245,200,66,.09);color:var(--gold);border-color:rgba(245,200,66,.2)}
+
+/* ─── SKILLS ─── */
+#skills{background:var(--bg2)}
+.sk-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.1rem}
+.sk-c{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:1.4rem}
+.sk-head{font-family:var(--fh);font-size:.88rem;font-weight:700;color:var(--text);margin-bottom:.9rem;display:flex;align-items:center;gap:7px}
+.sk-dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.sk-dot.g{background:var(--accent2)}
+.sk-dot.r{background:var(--accent3)}
+.sk-dot.y{background:var(--gold)}
+.sk-items{display:flex;flex-wrap:wrap;gap:6px}
+.sk-i{font-size:.78rem;padding:4px 10px;border-radius:6px;border:1px solid var(--border2);color:var(--muted);background:var(--bg);font-family:var(--fm)}
+
+/* ─── GALLERY ─── */
+#gallery{background:var(--bg)}
+.gal-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.gal-item{border-radius:12px;overflow:hidden;border:1px solid var(--border);position:relative;aspect-ratio:4/3;background:var(--card)}
+.gal-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.gal-item:hover img{transform:scale(1.04)}
+.gal-caption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(7,7,15,.85));padding:1rem;font-size:.78rem;color:rgba(255,255,255,.8)}
+
+/* ─── VIDEO ─── */
+#resume-section{background:var(--bg2)}
+.video-wrap{border-radius:16px;overflow:hidden;border:1px solid var(--border2);max-width:720px}
+.video-wrap iframe{width:100%;height:405px;display:block;border:0}
+
+/* ─── ACHIEVEMENTS ─── */
+#achievements{background:var(--bg)}
+.ach-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.1rem}
+.ach-c{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.4rem;display:flex;align-items:flex-start;gap:12px;transition:border-color .2s}
+.ach-c:hover{border-color:var(--border2)}
+.ach-ico{font-size:1.4rem;flex-shrink:0;margin-top:2px}
+.ach-t{font-weight:600;font-size:.88rem;color:var(--text);margin-bottom:2px}
+.ach-d{font-size:.8rem;color:var(--muted);line-height:1.5}
+
+/* ─── CONTACT ─── */
+#contact{background:var(--bg2)}
+.contact-wrap{max-width:680px;margin:0 auto;text-align:center}
+.contact-wrap .s-desc{margin:0 auto 2.5rem}
+.contact-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.9rem}
+.c-link{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--border2);border-radius:10px;padding:.8rem 1.4rem;text-decoration:none;color:var(--text);font-size:.88rem;font-weight:500;transition:all .2s;min-width:160px;justify-content:center}
+.c-link:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.c-link svg{width:17px;height:17px;flex-shrink:0}
+.contact-info{margin-top:2rem;display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap}
+.ci-item{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
+.ci-item strong{color:var(--text);font-weight:500}
+
+/* ─── FOOTER ─── */
+footer{border-top:1px solid var(--border);padding:1.75rem 4rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;background:var(--bg)}
+.f-name{font-family:var(--fh);font-weight:700;font-size:.88rem;color:var(--muted)}
+.f-name em{color:var(--accent);font-style:normal}
+.f-copy{font-size:.78rem;color:var(--muted2)}
+
+/* ─── ANIM ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fadeUp .7s ease both}
+.fu2{animation:fadeUp .7s .15s ease both}
+.fu3{animation:fadeUp .7s .3s ease both}
+.fu4{animation:fadeUp .7s .45s ease both}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  nav{padding:.8rem 1.5rem}
+  .nav-links{display:none}
+  section{padding:3.5rem 1.5rem}
+  #hero{padding:7rem 1.5rem 4rem}
+  .hero-layout{grid-template-columns:1fr;gap:2rem}
+  .hero-photo-wrap{order:-1;display:flex;justify-content:center}
+  .hero-photo-ring{width:180px;height:180px}
+  .about-g{grid-template-columns:1fr;gap:2rem}
+  footer{padding:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">Arman<em>.</em></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-mesh"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-layout">
+    <div class="hero-left">
+      <div class="hero-chip fu">Available for opportunities &amp; exchange programs</div>
+      <div class="hero-name fu2">Arman Ahmed<br><span class="line2">Miraj</span></div>
+      <div class="hero-tagline fu2"><span>$</span> Jr. Business Analyst &nbsp;·&nbsp; <span>//</span> CSE Student @ DIU &nbsp;·&nbsp; <span>~</span> Tech Enthusiast</div>
+      <p class="hero-bio fu3">
+        A <strong>Computer Science &amp; Engineering</strong> student at Daffodil International University and <strong>Jr. Business Analyst at Apex DMIT</strong>. Passionate about AI automation, full-stack development, and building real-world systems that bridge technology with business.
+        Selected for the <strong>Erasmus+ Exchange Program</strong> and pursuing the <strong>Harvard CS50x</strong> certificate.
+      </p>
+      <div class="hero-btns fu3">
+        <a href="#projects" class="btn-p">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          View Projects
+        </a>
+        <a href="https://youtu.be/wuqF1lZIM_M" target="_blank" class="btn-o">
+          <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+          Video Resume
+        </a>
+        <a href="#contact" class="btn-o">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+          Contact
+        </a>
+      </div>
+      <div class="hero-stats fu4">
+        <div><div class="stat-n">3<em>+</em></div><div class="stat-l">Years in Tech</div></div>
+        <div><div class="stat-n">10<em>+</em></div><div class="stat-l">Projects Built</div></div>
+        <div><div class="stat-n">2</div><div class="stat-l">Exchange Countries</div></div>
+        <div><div class="stat-n">1<em>st</em></div><div class="stat-l">Erasmus+ Candidate</div></div>
+      </div>
+    </div>
+    <!-- PROFILE PHOTO from your Google Site -->
+    <div class="hero-photo-wrap fu">
+      <div class="hero-photo-ring">
+        <div class="hero-photo-inner">
+          <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUAPfwXLrZ8vMTSwznW-_vGHdRs0ItCg5QZBRClM8sEuboYk5Q_Pe1VzosLjsUn7-rWfMHWF4iCoAu3Ma0zQ6mEHJbFkkabG43r9yMYV3wXpjNff3TjoM4_78ioN4-lgITE1zlNMCtZjkcYMwn-obcF_zOzU7eBfuSmvMT3xe7BUECT-ProyE-j2Zxh6gxHW3oMdusmvfEtLiD_56-hoiE5-dK8X_a5G2MABR_Y=w1280" alt="Arman Ahmed Miraj" loading="lazy">
+        </div>
+      </div>
+      <div class="hero-badge"><div class="dot"></div>Open to Work</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="si">
+    <p class="s-label">Who I Am</p>
+    <div class="rule"></div>
+    <div class="about-g">
+      <div class="about-body">
+        <h2 class="s-title">Building at the <span class="a">intersection</span> of AI &amp; business</h2>
+        <p>I'm Arman Ahmed Miraj — a CSE student, business analyst, and automation builder based in <strong>Dhaka, Bangladesh</strong>. I work across the full stack: from Python backends and Flask apps to Google Apps Script automations driving real enterprise workflows.</p>
+        <p>At <strong>Apex DMIT Limited</strong>, one of Bangladesh's leading IT-enabled services companies with 1,500+ employees, I serve as Jr. Business Analyst — bridging technology partnerships with client operations. Alongside that I manage <strong>US property preservation operations</strong>, coordinating field crews and multi-platform integrations for national clients.</p>
+        <p>My passion is <strong>AI &amp; automation</strong>. I've deployed self-hosted vision AI (Qwen3-VL via Ollama on Oracle Cloud), built n8n pipelines for Microsoft Teams, and discovered hallucination patterns in property photo analysis that sparked an active <strong>research paper</strong> with supervisor-reviewed methodology.</p>
+        <p>I'm also a selected <strong>Erasmus+ Exchange candidate</strong> at DIU, targeting Mälardalen University (Sweden) and Windesheim University (Netherlands).</p>
+        <div class="chips">
+          <span class="chip v">Python</span><span class="chip v">Flask</span><span class="chip v">Google Apps Script</span>
+          <span class="chip g">Vision AI</span><span class="chip g">n8n Automation</span><span class="chip g">Qwen3-VL / Ollama</span>
+          <span class="chip">Linux / Bash</span><span class="chip">Oracle Cloud</span><span class="chip">C Programming</span><span class="chip">HTML/CSS/JS</span>
+        </div>
+        <!-- Banner photo from site -->
+        <div class="about-photo" style="margin-top:1.5rem">
+          <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUD_ZAiZn1CoYCLwiT-71F-9DK45bIUbf2oGkZo38JFrfM92l5m8qBty0_0UvGSOgsI_WjJzhuXL1MmjB71-Thm_fklT1uAQZBdchHGNgy3IiMCCxd_E7V93tnCU5gqz7KLcShnb3B2Ni0a8O2ZNkgD_WMlk3GgcQQBQ8NmQCQK1viu_YuKq05GLva4=w1280" alt="Arman Ahmed Miraj" style="width:100%;border-radius:12px;display:block" loading="lazy">
+        </div>
+      </div>
+      <div class="info-stack">
+        <div class="ic"><div class="ic-lbl">📍 Location</div><div class="ic-val">Dhaka, Bangladesh</div></div>
+        <div class="ic"><div class="ic-lbl">🎓 Degree</div><div class="ic-val">B.Sc. Computer Science &amp; Engineering</div><div class="ic-sub">Daffodil International University · 2023–2026</div></div>
+        <div class="ic"><div class="ic-lbl">💼 Current Role</div><div class="ic-val">Jr. Business Analyst</div><div class="ic-sub">Apex DMIT Limited · Khilkhet, Dhaka</div></div>
+        <div class="ic"><div class="ic-lbl">🌍 Erasmus+ Exchange</div><div class="ic-val">Selected Candidate at DIU</div><div class="ic-sub">Targeting Sweden (MDH) or Netherlands (Windesheim)</div></div>
+        <div class="ic"><div class="ic-lbl">📜 In Progress</div><div class="ic-val">Harvard CS50x Certificate</div><div class="ic-sub">Active GitHub portfolio projects as proof of work</div></div>
+        <div class="ic"><div class="ic-lbl">📞 Phone</div><div class="ic-val">+8801886732128</div></div>
+        <div class="ic"><div class="ic-lbl">✉️ University Email</div><div class="ic-val">miraj23105101293@diu.edu.bd</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="si">
+    <p class="s-label">Career</p>
+    <div class="rule"></div>
+    <h2 class="s-title">Work <span class="a">Experience</span></h2>
+    <p class="s-desc">Spanning enterprise business development, US property operations, and campus leadership.</p>
+    <div class="tl">
+      <div class="tli">
+        <div class="tli-dot"></div>
+        <div class="tli-period">2023 — Present</div>
+        <div class="tli-role">Jr. Business Analyst</div>
+        <div class="tli-co">Apex DMIT Limited · Khilkhet, Dhaka</div>
+        <div class="tli-desc">Working at one of Bangladesh's leading IT-enabled services firms with 1,500+ employees across Bangladesh and the US. Involved in business partnerships, client development, and cross-functional operations across software development, cyber security, and managed services verticals. Supported Harvard ManageMentor employee development initiatives.</div>
+        <div class="tl-tags"><span class="tl-tag">Business Development</span><span class="tl-tag">IT Services</span><span class="tl-tag">Client Relations</span><span class="tl-tag">US Operations</span></div>
+      </div>
+      <div class="tli">
+        <div class="tli-dot"></div>
+        <div class="tli-period">2023 — Present</div>
+        <div class="tli-role">Operations &amp; Processing Manager</div>
+        <div class="tli-co">US Property Preservation Company · Remote</div>
+        <div class="tli-desc">Managing end-to-end operations for a regional US property preservation company serving national clients. Coordinating field crews and processor workflows across SSPS, Callcentric, Altisource, and Verisk/XactPRM platforms. Built Google Apps Script automations to fetch one-time login codes and pipe data into styled Google Sheets dashboards.</div>
+        <div class="tl-tags"><span class="tl-tag">Operations Management</span><span class="tl-tag">Google Apps Script</span><span class="tl-tag">Workflow Automation</span><span class="tl-tag">SSPS · Altisource · XactPRM</span></div>
+      </div>
+      <div class="tli">
+        <div class="tli-dot d"></div>
+        <div class="tli-period">2022 — 2023</div>
+        <div class="tli-role">Career Ambassador</div>
+        <div class="tli-co">Career Development Center (CDC-DIU) · Daffodil International University</div>
+        <div class="tli-desc">Served as a student career ambassador supporting CDC programs, career fairs, and student professional development initiatives across the university community.</div>
+        <div class="tl-tags"><span class="tl-tag">Student Leadership</span><span class="tl-tag">Career Development</span><span class="tl-tag">University Outreach</span></div>
+      </div>
+      <div class="tli">
+        <div class="tli-dot d"></div>
+        <div class="tli-period">2022</div>
+        <div class="tli-role">Active Member</div>
+        <div class="tli-co">Cyber Security Club · Daffodil International University</div>
+        <div class="tli-desc">Participated in cybersecurity learning activities, workshops, and skill development at the university's Cyber Security Club.</div>
+        <div class="tl-tags"><span class="tl-tag">Cybersecurity</span><span class="tl-tag">Networking</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="si">
+    <p class="s-label">Academic Background</p>
+    <div class="rule"></div>
+    <h2 class="s-title">Education &amp; <span class="a">Certifications</span></h2>
+    <p class="s-desc">Formal degrees combined with recognized credentials and self-directed learning.</p>
+
+    <div class="edu-g">
+      <div class="edu-c">
+        <div class="edu-period">2023 — 2026</div>
+        <div class="edu-degree">B.Sc. in Computer Science &amp; Engineering</div>
+        <div class="edu-school">Daffodil International University (DIU), Dhaka</div>
+        <div class="edu-desc">Core coursework in algorithms, operating systems, software quality assurance, intelligent agents, and computer networks. Active lab projects include DHCP server monitoring, semaphore problems, and disk scheduling algorithms.</div>
+        <div class="edu-badge">🌍 Erasmus+ Exchange — Interview Passed</div>
+      </div>
+      <div class="edu-c">
+        <div class="edu-period">2019 — 2021</div>
+        <div class="edu-degree">Higher Secondary School Certificate (HSC)</div>
+        <div class="edu-school">Afajuddin Memorial School and College</div>
+        <div class="edu-desc">Completed Higher Secondary education with a focus on Science. Foundation for pursuing Computer Science at university level.</div>
+      </div>
+      <div class="edu-c">
+        <div class="edu-period">2017 — 2019</div>
+        <div class="edu-degree">Secondary School Certificate (SSC)</div>
+        <div class="edu-school">Bhawman Talaboho Model High School</div>
+        <div class="edu-desc">Completed Secondary School education, building the academic foundation for higher studies in science and technology.</div>
+      </div>
+      <div class="edu-c">
+        <div class="edu-period">In Progress</div>
+        <div class="edu-degree">CS50x — Introduction to Computer Science</div>
+        <div class="edu-school">Harvard University (edX)</div>
+        <div class="edu-desc">One of the world's most recognized CS credentials. Building GitHub portfolio projects alongside coursework: C, Python, SQL, JavaScript, and web development.</div>
+        <div class="edu-badge">🎯 Certificate in Progress</div>
+      </div>
+      <div class="edu-c">
+        <div class="edu-period">Target: 2025–2026</div>
+        <div class="edu-degree">Erasmus+ Semester Exchange</div>
+        <div class="edu-school">Mälardalen University (Sweden) / Windesheim University (Netherlands)</div>
+        <div class="edu-desc">Selected candidate at DIU for the Erasmus+ international exchange program. Written exam and motivation letter stage targeting Mälardalen University (MDH) or Windesheim University.</div>
+        <div class="edu-badge">✅ Interview Passed at DIU</div>
+      </div>
+    </div>
+
+    <!-- GOOGLE CERTIFICATION PHOTOS from your site -->
+    <div class="cert-section">
+      <div class="cert-title">Google / goEdu Certifications</div>
+      <div class="cert-g">
+        <div class="cert-c">
+          <img class="cert-img" src="https://lh3.googleusercontent.com/sitesv/AA5AbUCVjPS2lfXWCp3sU6ii8bKM3KMizGtw8zAFgJ-YClULk4wQWbnDF3jqT9YwSi5xlCLp845Am_ivDT_JbVKH2QywqVlTcgkATV5O-ZV9OXWnHVWEQ2mrVo8p0CWWF1z8eMcE4xg5R9PYf9CR41e3U_-7AcMMXtUwaPEYCmKoP5OEVjsU0uDC2Nh5pi1m_V29x0G7iSCTDm2VI2LO7u3j44z_dhoiPL8ZsscsbTQ=w1280" alt="Google / goEdu Certificate" loading="lazy">
+          <div class="cert-name">Google / goEdu Certificate</div>
+          <div class="cert-sub">Digital Skills · Google</div>
+        </div>
+        <div class="cert-c">
+          <img class="cert-img" src="https://lh3.googleusercontent.com/sitesv/AA5AbUAfbxfS6BIUTo21Xhm00E67wu1xzjsnG_uoDDSG3QYwn_D0N9ZbP5vHV3H3koFEjgVtBX81FHv-OeCA3L3FYebt4pXPw0dbwaDQ85HOnss2UF1_Ha7fD1QJPXXhUfNzoQYMP9ccItt7gUdIQ1widx6ff3Xy-6wxH3BSVNIC7Q8ueloNwonJfpPlPT66gyZbQKya9N4AwffWSSe9No5TSUU1BqtgyqMqHXIQ=w1280" alt="Fundamentals of Mobile Photography" loading="lazy">
+          <div class="cert-name">Fundamentals of Mobile Photography</div>
+          <div class="cert-sub">Certificate · Google</div>
+        </div>
+        <div class="cert-c" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:2rem;text-align:center;min-height:260px">
+          <div style="font-size:2rem;margin-bottom:.75rem">🏆</div>
+          <div class="cert-name" style="padding:0">Create First Impression on a Job</div>
+          <div class="cert-sub" style="padding:.4rem 0 0">Career Success Certificate · goEdu / Google</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="si">
+    <p class="s-label">What I've Built</p>
+    <div class="rule"></div>
+    <h2 class="s-title">Featured <span class="a">Projects</span></h2>
+    <p class="s-desc">Real-world systems built with genuine purpose — not tutorials, not demos.</p>
+    <div class="proj-g">
+
+      <div class="proj-c">
+        <span class="proj-status">Production</span>
+        <div class="proj-icon">🌐</div>
+        <div class="proj-name">NetPulse — DHCP Server Monitor</div>
+        <div class="proj-desc">Full-stack monitoring system for DHCP server health built for OS Lab Complex Engineering Problem (CEP). Flask backend, Bootstrap frontend, VirtualBox/Ubuntu deployment. Includes a complete 24-page project report.</div>
+        <div class="proj-tags"><span class="p-tag">Flask</span><span class="p-tag">Python</span><span class="p-tag">Bootstrap</span><span class="p-tag">Linux/Ubuntu</span><span class="p-tag">VirtualBox</span></div>
+      </div>
+
+      <div class="proj-c ga">
+        <span class="proj-status wip">Research</span>
+        <div class="proj-icon">🤖</div>
+        <div class="proj-name">Self-Hosted Vision AI — Property Automation</div>
+        <div class="proj-desc">Deployed Qwen3-VL via Ollama on Oracle Cloud Free Tier to automate property bid report generation from 100–200 photos per inspection. Live tests revealed hallucination errors — now the foundation of an active research paper with supervisor-reviewed methodology.</div>
+        <div class="proj-tags"><span class="p-tag">Qwen3-VL</span><span class="p-tag">Ollama</span><span class="p-tag">Oracle Cloud</span><span class="p-tag">Vision AI</span><span class="p-tag">Research</span></div>
+      </div>
+
+      <div class="proj-c">
+        <span class="proj-status">Live</span>
+        <div class="proj-icon">📊</div>
+        <div class="proj-name">Google Apps Script OTP Automation</div>
+        <div class="proj-desc">Production automation across multiple Gmail accounts fetching one-time login codes from SSPS, Callcentric, Altisource, and Verisk/XactPRM into styled Google Sheets dashboards. Resolved a persistent case-sensitivity bug in sender matching.</div>
+        <div class="proj-tags"><span class="p-tag">Apps Script</span><span class="p-tag">Gmail API</span><span class="p-tag">Google Sheets</span><span class="p-tag">Automation</span></div>
+      </div>
+
+      <div class="proj-c ga">
+        <span class="proj-status">Live</span>
+        <div class="proj-icon">🔄</div>
+        <div class="proj-name">n8n Workflow Automations — Teams ↔ Sheets</div>
+        <div class="proj-desc">Two n8n pipelines on Oracle Cloud: logging all MS Teams messages to Google Sheets in real time, and posting formatted approval data from Sheets to a Teams group on schedule.</div>
+        <div class="proj-tags"><span class="p-tag">n8n</span><span class="p-tag">MS Teams</span><span class="p-tag">Google Sheets</span><span class="p-tag">Oracle Cloud</span></div>
+      </div>
+
+      <div class="proj-c ra">
+        <span class="proj-status">Complete</span>
+        <div class="proj-icon">🗺️</div>
+        <div class="proj-name">VendorMap Pro</div>
+        <div class="proj-desc">Full-featured vendor/supplier mapping and management application — built in both desktop and SaaS versions. Anchor portfolio piece for a structured 8-phase learning roadmap demonstrating full-stack capability from concept to deployment.</div>
+        <div class="proj-tags"><span class="p-tag">Full-Stack</span><span class="p-tag">SaaS</span><span class="p-tag">Portfolio</span></div>
+      </div>
+
+      <div class="proj-c">
+        <span class="proj-status">Complete</span>
+        <div class="proj-icon">🏨</div>
+        <div class="proj-name">Hotel Management System</div>
+        <div class="proj-desc">A Java-based system using OOP principles for managing hotel bookings, room assignments, and staff operations. Demonstrates solid object-oriented design and real-world business logic implementation.</div>
+        <div class="proj-tags"><span class="p-tag">Java</span><span class="p-tag">OOP</span><span class="p-tag">Data Structures</span></div>
+      </div>
+
+      <div class="proj-c ga">
+        <span class="proj-status">Complete</span>
+        <div class="proj-icon">🌐</div>
+        <div class="proj-name">Company Business Network (Cisco)</div>
+        <div class="proj-desc">A computer network project involving network protocols, topologies, static and dynamic routing, and a DNS server. Designed and simulated using Cisco Packet Tracer.</div>
+        <div class="proj-tags"><span class="p-tag">Cisco Packet Tracer</span><span class="p-tag">TCP/IP</span><span class="p-tag">DNS</span><span class="p-tag">Routing</span></div>
+      </div>
+
+      <div class="proj-c">
+        <span class="proj-status wip">In Progress</span>
+        <div class="proj-icon">📞</div>
+        <div class="proj-name">VoIP + SMS/MMS Communication App</div>
+        <div class="proj-desc">Planning a communication application targeting US numbers with VoIP and SMS/MMS capabilities. Evaluated Twilio, Vonage, and Telnyx as provider candidates. Currently in architecture and stack selection phase.</div>
+        <div class="proj-tags"><span class="p-tag">VoIP</span><span class="p-tag">Twilio</span><span class="p-tag">Telnyx</span><span class="p-tag">SMS/MMS</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="si">
+    <p class="s-label">Technical Stack</p>
+    <div class="rule"></div>
+    <h2 class="s-title">Skills &amp; <span class="a">Tools</span></h2>
+    <p class="s-desc">A working toolkit built through real projects — not just coursework.</p>
+    <div class="sk-g">
+      <div class="sk-c">
+        <div class="sk-head"><div class="sk-dot"></div>Languages</div>
+        <div class="sk-items"><span class="sk-i">Python</span><span class="sk-i">Java</span><span class="sk-i">C</span><span class="sk-i">C++</span><span class="sk-i">JavaScript</span><span class="sk-i">HTML</span><span class="sk-i">CSS</span><span class="sk-i">Bash</span><span class="sk-i">SQL</span><span class="sk-i">Apps Script</span></div>
+      </div>
+      <div class="sk-c">
+        <div class="sk-head"><div class="sk-dot g"></div>AI &amp; Automation</div>
+        <div class="sk-items"><span class="sk-i">Ollama</span><span class="sk-i">Qwen3-VL</span><span class="sk-i">LLM APIs</span><span class="sk-i">n8n</span><span class="sk-i">Playwright</span><span class="sk-i">Claude API</span><span class="sk-i">Vision AI</span><span class="sk-i">Prompt Engineering</span></div>
+      </div>
+      <div class="sk-c">
+        <div class="sk-head"><div class="sk-dot r"></div>Frameworks &amp; Platforms</div>
+        <div class="sk-items"><span class="sk-i">Flask</span><span class="sk-i">Bootstrap</span><span class="sk-i">Git / GitHub</span><span class="sk-i">Linux / Ubuntu</span><span class="sk-i">VirtualBox</span><span class="sk-i">Oracle Cloud</span><span class="sk-i">Google Workspace</span><span class="sk-i">Google Sites</span></div>
+      </div>
+      <div class="sk-c">
+        <div class="sk-head"><div class="sk-dot y"></div>Networking</div>
+        <div class="sk-items"><span class="sk-i">TCP/IP</span><span class="sk-i">HTTP / FTP</span><span class="sk-i">DNS</span><span class="sk-i">Cisco Packet Tracer</span><span class="sk-i">Static &amp; Dynamic Routing</span><span class="sk-i">Network Topologies</span></div>
+      </div>
+      <div class="sk-c">
+        <div class="sk-head"><div class="sk-dot"></div>Business &amp; Ops</div>
+        <div class="sk-items"><span class="sk-i">Business Development</span><span class="sk-i">Workflow Design</span><span class="sk-i">Property Preservation Ops</span><span class="sk-i">SSPS</span><span class="sk-i">Altisource</span><span class="sk-i">XactPRM</span></div>
+      </div>
+      <div class="sk-c">
+        <div class="sk-head"><div class="sk-dot g"></div>CS Fundamentals</div>
+        <div class="sk-items"><span class="sk-i">Operating Systems</span><span class="sk-i">Algorithms</span><span class="sk-i">Data Structures</span><span class="sk-i">Software QA / SQA</span><span class="sk-i">Intelligent Agents</span><span class="sk-i">AI Ethics</span><span class="sk-i">Digital Logic Design</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO RESUME -->
+<section id="resume-section">
+  <div class="si">
+    <p class="s-label">Resume</p>
+    <div class="rule"></div>
+    <h2 class="s-title">Video <span class="a">Resume</span></h2>
+    <p class="s-desc">Watch my video resume for a quick personal introduction to who I am and what I do.</p>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/wuqF1lZIM_M" title="Arman Ahmed Miraj — Video Resume" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="si">
+    <p class="s-label">Proud Moments</p>
+    <div class="rule"></div>
+    <h2 class="s-title">Photo <span class="a">Gallery</span></h2>
+    <p class="s-desc">A collection of proud moments — academic excellence, leadership, and impactful contributions.</p>
+    <div class="gal-g">
+      <div class="gal-item">
+        <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUD_ZAiZn1CoYCLwiT-71F-9DK45bIUbf2oGkZo38JFrfM92l5m8qBty0_0UvGSOgsI_WjJzhuXL1MmjB71-Thm_fklT1uAQZBdchHGNgy3IiMCCxd_E7V93tnCU5gqz7KLcShnb3B2Ni0a8O2ZNkgD_WMlk3GgcQQBQ8NmQCQK1viu_YuKq05GLva4=w1280" alt="Recognition & Achievement" loading="lazy">
+        <div class="gal-caption">Recognition &amp; Achievement</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUAPfwXLrZ8vMTSwznW-_vGHdRs0ItCg5QZBRClM8sEuboYk5Q_Pe1VzosLjsUn7-rWfMHWF4iCoAu3Ma0zQ6mEHJbFkkabG43r9yMYV3wXpjNff3TjoM4_78ioN4-lgITE1zlNMCtZjkcYMwn-obcF_zOzU7eBfuSmvMT3xe7BUECT-ProyE-j2Zxh6gxHW3oMdusmvfEtLiD_56-hoiE5-dK8X_a5G2MABR_Y=w1280" alt="Arman Ahmed Miraj" loading="lazy">
+        <div class="gal-caption">Arman Ahmed Miraj</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUBBY3nQYay7Itq_jiYaE2xyc4Jpg6w1k-QMYYd7hLl1VzbHLKQNgez7Sua8tPs9cpHvIAZ4lMGjpxtFWhJkX5TvI66Ox1wkFLIH--6ebSvoBNxYJOBV4VBV-oodvsOBkw6i_StPl57ngnLZ4xEYhKGfG9pR3PzFu_6bV7FVvZ6DRyDYoGLnBde4wkafGn8rEEi2gJsg-2WgOhnVafpU_yYSrZKnXLLp_PNnZFs=w1280" alt="Campus Life & Leadership" loading="lazy">
+        <div class="gal-caption">Campus Life &amp; Leadership</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="si">
+    <p class="s-label">Recognition</p>
+    <div class="rule"></div>
+    <h2 class="s-title">Achievements &amp; <span class="a">Highlights</span></h2>
+    <p class="s-desc">Key milestones across academics, career, and research.</p>
+    <div class="ach-g">
+      <div class="ach-c"><div class="ach-ico">🌍</div><div><div class="ach-t">Erasmus+ Exchange — Interview Passed</div><div class="ach-d">Selected as a candidate at DIU for the Erasmus+ Semester Exchange Program, targeting Mälardalen University (Sweden) and Windesheim University (Netherlands).</div></div></div>
+      <div class="ach-c"><div class="ach-ico">📜</div><div><div class="ach-t">Harvard CS50x Certificate — In Progress</div><div class="ach-d">Pursuing Harvard University's most recognized free CS certification with real GitHub portfolio projects as proof of work.</div></div></div>
+      <div class="ach-c"><div class="ach-ico">🔬</div><div><div class="ach-t">Research Paper in Progress — Vision AI</div><div class="ach-d">Developing a paper on hallucination and perspective errors in vision AI property photo analysis. Methodology supervisor-reviewed and strengthened.</div></div></div>
+      <div class="ach-c"><div class="ach-ico">🤖</div><div><div class="ach-t">Self-Hosted Vision AI on Free Cloud Tier</div><div class="ach-d">Successfully deployed Qwen3-VL via Ollama on Oracle Cloud Free Tier, enabling AI photo analysis at zero infrastructure cost.</div></div></div>
+      <div class="ach-c"><div class="ach-ico">🏆</div><div><div class="ach-t">Google / goEdu Certifications</div><div class="ach-d">Earned multiple Google digital skills certificates including Fundamentals of Mobile Photography and Create First Impression on a Job for Career Success.</div></div></div>
+      <div class="ach-c"><div class="ach-ico">🎓</div><div><div class="ach-t">Career Ambassador — CDC-DIU</div><div class="ach-d">Served as a university Career Ambassador at DIU's Career Development Center, supporting student professional development programs and career events.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="si">
+    <div class="contact-wrap">
+      <p class="s-label" style="text-align:center">Let's Connect</p>
+      <div class="rule" style="margin:0 auto .8rem"></div>
+      <h2 class="s-title" style="font-size:clamp(2rem,5vw,3.2rem)">Open to <span class="a">Opportunities</span></h2>
+      <p class="s-desc">Whether it's a research collaboration, internship, exchange program, or a conversation about AI and automation — reach out!</p>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/armanahmedmiraj" target="_blank" class="c-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://youtu.be/wuqF1lZIM_M" target="_blank" class="c-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+          YouTube Resume
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61567720517059" target="_blank" class="c-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Facebook
+        </a>
+        <a href="https://www.instagram.com/_who.chad_" target="_blank" class="c-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          Instagram
+        </a>
+        <a href="mailto:miraj23105101293@diu.edu.bd" class="c-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+          Email Me
+        </a>
+      </div>
+      <div class="contact-info">
+        <div class="ci-item"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.84a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg><strong>+8801886732128</strong></div>
+        <div class="ci-item"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg><strong>miraj23105101293@diu.edu.bd</strong></div>
+        <div class="ci-item"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><strong>Dhaka, Bangladesh</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-name">Arman Ahmed <em>Miraj</em></div>
+  <div class="f-copy">© 2025 · Jr. Business Analyst · CSE @ DIU · Dhaka, Bangladesh</div>
+</footer>
+
+<script>
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:0.08});
+document.querySelectorAll('.proj-c,.edu-c,.sk-c,.ach-c,.tli,.cert-c,.gal-item,.ic').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(22px)';
+  el.style.transition='opacity .55s ease, transform .55s ease';
+  io.observe(el);
+});
+</script>
+</body>
+</html>
